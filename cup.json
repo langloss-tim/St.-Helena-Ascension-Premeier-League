@@ -1,0 +1,21 @@
+{
+  "name": "CONCACAF Confederation Cup",
+  "updated": "2026-11-01",
+  "rounds": [
+    {
+      "name": "Round 1",
+      "matches": [
+        {"home": "SWA Sharks", "away": "Slingerz", "hs": 4, "as": 0},
+        {"home": "La Clery", "away": "Roaring Lions", "hs": 2, "as": 1},
+        {"home": "St. Paul's United", "away": "Bellboys", "hs": 0, "as": 3},
+        {"home": "Dandy Town FC", "away": "Inter Willemstad", "hs": 1, "as": 3},
+        {"home": "Dublanc", "away": "St. John's", "hs": 1, "as": 3},
+        {"home": "Virgin Gorda", "away": "Westchester United", "hs": 0, "as": 2}
+      ]
+    },
+    {"name": "Round of 16", "size": 8, "matches": []},
+    {"name": "Quarter-finals", "size": 4, "matches": []},
+    {"name": "Semi-finals", "size": 2, "matches": []},
+    {"name": "Final", "size": 1, "matches": []}
+  ]
+}
