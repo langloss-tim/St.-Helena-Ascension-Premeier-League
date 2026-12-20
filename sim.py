@@ -4,19 +4,22 @@ kickoff time: the whole game is decided up front from a seed (the game id),
 then revealed as real time passes. Nothing is stored -- the same game always
 plays out the same way.
 
-Clock: each quarter takes 30 real minutes (15 game minutes), halftime is
-15 real minutes, so a game is final 2 h 15 min after kickoff. A tie after
-four quarters stands (no overtime).
+Clock: the game clock runs at RATE real seconds per game second, with TV
+commercial breaks where the clock stops: after every score, once in the middle
+of each quarter, between the 1st/2nd and 3rd/4th quarters, and at the
+two-minute warning of each half. Halftime is 13 real minutes. A game lasts
+about 3 hours. A tie after four quarters stands (no overtime).
 """
 
 import hashlib
 import random
 from datetime import datetime
 
-Q_REAL = 30 * 60          # real seconds per quarter
-HALF_REAL = 15 * 60       # real seconds of halftime
-GAME_REAL = 4 * Q_REAL + HALF_REAL
 GAME_SEC = 60 * 60        # game-clock seconds
+RATE = 2.2                # real seconds per game-clock second while the clock runs
+HALF_REAL = 13 * 60       # halftime
+BREAK_SCORE = 2 * 60      # commercial after a score
+BREAK_TV = 150            # mid-quarter TV timeout, quarter change, two-minute warning
 
 
 def _rng(game_id):
@@ -80,21 +83,53 @@ def play(game, rate):
     return events
 
 
-def game_clock(kickoff, now):
+def breaks(events):
+    """Sorted (game_second, real_seconds, label) stoppages: commercials and halftime."""
+    out = {}
+    def add(g, dur, label):
+        if 0 < g < GAME_SEC and g not in out:
+            out[g] = (dur, label)
+    add(GAME_SEC // 2, HALF_REAL, "Halftime")                 # wins over a score at the gun
+    for q in range(4):
+        add(900 * q + 450, BREAK_TV, "Commercial")      # mid-quarter TV timeout
+    add(900, BREAK_TV, "End of Q1 · Commercial")
+    add(2700, BREAK_TV, "End of Q3 · Commercial")
+    add(1800 - 120, BREAK_TV, "Two-minute warning")
+    add(3600 - 120, BREAK_TV, "Two-minute warning")
+    for g, _, _, _ in events:
+        add(g, BREAK_SCORE, "Commercial")
+    return sorted((g, d, l) for g, (d, l) in out.items())
+
+
+def game_length(events):
+    return GAME_SEC * RATE + sum(d for _, d, _ in breaks(events))
+
+
+def _label(gsec):
+    q = min(4, gsec // 900 + 1)
+    left = 900 * q - gsec
+    return f"Q{q} · {left // 60}:{left % 60:02d}"
+
+
+def game_clock(kickoff, now, events):
     """(status, game_second, label). status: upcoming / live / final."""
     real = (now - kickoff).total_seconds()
     if real < 0:
         return "upcoming", 0, ""
-    if real >= GAME_REAL:
-        return "final", GAME_SEC, "Final"
-    if 2 * Q_REAL <= real < 2 * Q_REAL + HALF_REAL:
-        return "live", GAME_SEC // 2, "Halftime"
-    if real >= 2 * Q_REAL + HALF_REAL:
-        real -= HALF_REAL
-    gsec = int(real / 2)
-    q = min(4, gsec // 900 + 1)
-    left = 900 * q - gsec
-    return "live", gsec, f"Q{q} · {left // 60}:{left % 60:02d}"
+    cur = 0
+    for g, dur, label in breaks(events) + [(GAME_SEC, 0, "")]:
+        run = (g - cur) * RATE
+        if real < run:
+            gsec = cur + int(real / RATE)
+            return "live", gsec, _label(gsec)
+        real -= run
+        cur = g
+        if real < dur:
+            if label == "Halftime" or label.startswith("End of"):
+                return "live", g, "📺 " + label if label != "Halftime" else label
+            return "live", g, f"📺 {label} · {_label(g).replace(' · ', ' ')}"
+        real -= dur
+    return "final", GAME_SEC, "Final"
 
 
 def quarter_of(gsec):
@@ -105,10 +140,11 @@ def state(game, rate, now):
     """Current view of a game: status, scores, clock label, scoring plays so far."""
     if game.get("hs") is not None and game.get("as") is not None:
         return {"status": "final", "hs": game["hs"], "as": game["as"], "label": "Final", "plays": None}
-    status, gsec, label = game_clock(game["kickoff_dt"], now)
+    events = play(game, rate)
+    status, gsec, label = game_clock(game["kickoff_dt"], now, events)
     if status == "upcoming":
         return {"status": status, "hs": None, "as": None, "label": "", "plays": []}
-    plays = [e for e in play(game, rate) if e[0] <= gsec]
+    plays = [e for e in events if e[0] <= gsec]
     hs = sum(pts for _, t, pts, _ in plays if t == game["home"])
     as_ = sum(pts for _, t, pts, _ in plays if t == game["away"])
     out = []

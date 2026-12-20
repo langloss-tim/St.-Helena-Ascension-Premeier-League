@@ -31,7 +31,7 @@ Feb 2–8). Regular season ends March 1, 2027.
 Matchweeks 1–2 are hand-entered results (`"as"`/`"hs"` in `season.json`).
 Every other game kicks off at its time (Eastern) and is simulated by `sim.py`:
 the whole game is decided from the game's id, then revealed in real time
-(each quarter = 30 real minutes, halftime 15, final 2 h 15 min after kickoff;
+(clock stops for commercial breaks after scores, mid-quarter, quarter changes and the two-minute warning; halftime 13 min; about 3 h per game;
 no overtime, ties stand). Nothing is stored, so a game always plays out the
 same way. Putting `"as"`/`"hs"` on any game overrides the simulation.
 
