@@ -1,70 +1,579 @@
 {
-  "name": "NFL Europe",
-  "updated": "2026-12-20",
-  "divisions": {
-    "West": [
-      "Edinburgh Scottish Claymores",
-      "London Monarchs",
-      "Barcelona Dragons",
-      "Thonon Black Panthers",
-      "Amsterdam Admirals",
-      "Amay Atomics"
-    ],
-    "East": [
-      "Berlin Thunder",
-      "Frankfurt Galaxy",
-      "Graz Giants",
-      "Moscow Patriots",
-      "Rhein Fire",
-      "Hamburg Sea Devils"
-    ]
-  },
-  "weeks": [
+ "name": "NFL Europe",
+ "updated": "2026-12-20",
+ "timezone": "America/New_York",
+ "divisions": {
+  "West": [
+   "Edinburgh Scottish Claymores",
+   "London Monarchs",
+   "Barcelona Dragons",
+   "Thonon Black Panthers",
+   "Amsterdam Admirals",
+   "Amay Atomics"
+  ],
+  "East": [
+   "Berlin Thunder",
+   "Frankfurt Galaxy",
+   "Graz Giants",
+   "Moscow Patriots",
+   "Rhein Fire",
+   "Hamburg Sea Devils"
+  ]
+ },
+ "weeks": [
+  {
+   "name": "Matchweek 1",
+   "start": "2026-11-24",
+   "end": "2026-11-30",
+   "bye": false,
+   "games": [
     {
-      "name": "Matchweek 1",
-      "days": [
-        {
-          "division": "West",
-          "date": "2026-11-26",
-          "games": [
-            {"away": "Edinburgh Scottish Claymores", "home": "London Monarchs", "as": 10, "hs": 31},
-            {"away": "Barcelona Dragons", "home": "Thonon Black Panthers", "as": 22, "hs": 22},
-            {"away": "Amsterdam Admirals", "home": "Amay Atomics", "as": 43, "hs": 0}
-          ]
-        },
-        {
-          "division": "East",
-          "date": "2026-11-27",
-          "games": [
-            {"away": "Berlin Thunder", "home": "Frankfurt Galaxy", "as": 21, "hs": 24},
-            {"away": "Graz Giants", "home": "Moscow Patriots", "as": 19, "hs": 27},
-            {"away": "Rhein Fire", "home": "Hamburg Sea Devils", "as": 3, "hs": 24}
-          ]
-        }
-      ]
+     "id": "mw1-1",
+     "division": "West",
+     "kickoff": "2026-11-26T13:00",
+     "away": "Edinburgh Scottish Claymores",
+     "home": "London Monarchs",
+     "as": 10,
+     "hs": 31
     },
     {
-      "name": "Matchweek 2",
-      "days": [
-        {
-          "division": "West",
-          "date": "2026-12-06",
-          "games": [
-            {"away": "Thonon Black Panthers", "home": "Edinburgh Scottish Claymores", "as": 30, "hs": 41},
-            {"away": "London Monarchs", "home": "Amsterdam Admirals", "as": 29, "hs": 23},
-            {"away": "Amay Atomics", "home": "Barcelona Dragons", "as": 0, "hs": 37}
-          ]
-        },
-        {
-          "division": "East",
-          "date": "2026-12-07",
-          "games": [
-            {"away": "Frankfurt Galaxy", "home": "Graz Giants", "as": 21, "hs": 28},
-            {"away": "Moscow Patriots", "home": "Rhein Fire", "as": 27, "hs": 20},
-            {"away": "Berlin Thunder", "home": "Hamburg Sea Devils", "as": 20, "hs": 45}
-          ]
-        }
-      ]
+     "id": "mw1-2",
+     "division": "West",
+     "kickoff": "2026-11-26T16:05",
+     "away": "Barcelona Dragons",
+     "home": "Thonon Black Panthers",
+     "as": 22,
+     "hs": 22
+    },
+    {
+     "id": "mw1-3",
+     "division": "West",
+     "kickoff": "2026-11-26T20:20",
+     "away": "Amsterdam Admirals",
+     "home": "Amay Atomics",
+     "as": 43,
+     "hs": 0
+    },
+    {
+     "id": "mw1-4",
+     "division": "East",
+     "kickoff": "2026-11-27T13:00",
+     "away": "Berlin Thunder",
+     "home": "Frankfurt Galaxy",
+     "as": 21,
+     "hs": 24
+    },
+    {
+     "id": "mw1-5",
+     "division": "East",
+     "kickoff": "2026-11-27T16:05",
+     "away": "Graz Giants",
+     "home": "Moscow Patriots",
+     "as": 19,
+     "hs": 27
+    },
+    {
+     "id": "mw1-6",
+     "division": "East",
+     "kickoff": "2026-11-27T20:20",
+     "away": "Rhein Fire",
+     "home": "Hamburg Sea Devils",
+     "as": 3,
+     "hs": 24
     }
-  ]
+   ]
+  },
+  {
+   "name": "Matchweek 2",
+   "start": "2026-12-01",
+   "end": "2026-12-07",
+   "bye": false,
+   "games": [
+    {
+     "id": "mw2-1",
+     "division": "West",
+     "kickoff": "2026-12-06T13:00",
+     "away": "Thonon Black Panthers",
+     "home": "Edinburgh Scottish Claymores",
+     "as": 30,
+     "hs": 41
+    },
+    {
+     "id": "mw2-2",
+     "division": "West",
+     "kickoff": "2026-12-06T16:05",
+     "away": "London Monarchs",
+     "home": "Amsterdam Admirals",
+     "as": 29,
+     "hs": 23
+    },
+    {
+     "id": "mw2-3",
+     "division": "West",
+     "kickoff": "2026-12-06T20:20",
+     "away": "Amay Atomics",
+     "home": "Barcelona Dragons",
+     "as": 0,
+     "hs": 37
+    },
+    {
+     "id": "mw2-4",
+     "division": "East",
+     "kickoff": "2026-12-07T13:00",
+     "away": "Frankfurt Galaxy",
+     "home": "Graz Giants",
+     "as": 21,
+     "hs": 28
+    },
+    {
+     "id": "mw2-5",
+     "division": "East",
+     "kickoff": "2026-12-07T16:05",
+     "away": "Moscow Patriots",
+     "home": "Rhein Fire",
+     "as": 27,
+     "hs": 20
+    },
+    {
+     "id": "mw2-6",
+     "division": "East",
+     "kickoff": "2026-12-07T20:20",
+     "away": "Berlin Thunder",
+     "home": "Hamburg Sea Devils",
+     "as": 20,
+     "hs": 45
+    }
+   ]
+  },
+  {
+   "name": "Bye week",
+   "start": "2026-12-08",
+   "end": "2026-12-14",
+   "bye": true,
+   "games": []
+  },
+  {
+   "name": "Matchweek 3",
+   "start": "2026-12-15",
+   "end": "2026-12-21",
+   "bye": false,
+   "games": [
+    {
+     "id": "mw3-1",
+     "division": "East",
+     "kickoff": "2026-12-20T17:00",
+     "away": "Moscow Patriots",
+     "home": "Hamburg Sea Devils"
+    },
+    {
+     "id": "mw3-2",
+     "division": "West",
+     "kickoff": "2026-12-20T18:30",
+     "away": "Barcelona Dragons",
+     "home": "Edinburgh Scottish Claymores"
+    },
+    {
+     "id": "mw3-3",
+     "division": "East",
+     "kickoff": "2026-12-20T19:15",
+     "away": "Graz Giants",
+     "home": "Rhein Fire"
+    },
+    {
+     "id": "mw3-4",
+     "division": "West",
+     "kickoff": "2026-12-20T20:20",
+     "away": "Amay Atomics",
+     "home": "Amsterdam Admirals"
+    },
+    {
+     "id": "mw3-5",
+     "division": "East",
+     "kickoff": "2026-12-21T19:00",
+     "away": "Frankfurt Galaxy",
+     "home": "Berlin Thunder"
+    }
+   ]
+  },
+  {
+   "name": "Matchweek 4",
+   "start": "2026-12-22",
+   "end": "2026-12-28",
+   "bye": false,
+   "games": [
+    {
+     "id": "mw4-1",
+     "division": "West",
+     "kickoff": "2026-12-22T19:00",
+     "away": "London Monarchs",
+     "home": "Thonon Black Panthers"
+    },
+    {
+     "id": "mw4-2",
+     "division": "East",
+     "kickoff": "2026-12-23T19:00",
+     "away": "Berlin Thunder",
+     "home": "Moscow Patriots"
+    },
+    {
+     "id": "mw4-3",
+     "division": "West",
+     "kickoff": "2026-12-26T16:05",
+     "away": "Barcelona Dragons",
+     "home": "Amay Atomics"
+    },
+    {
+     "id": "mw4-4",
+     "division": "East",
+     "kickoff": "2026-12-27T16:05",
+     "away": "Rhein Fire",
+     "home": "Frankfurt Galaxy"
+    },
+    {
+     "id": "mw4-5",
+     "division": "West",
+     "kickoff": "2026-12-27T20:20",
+     "away": "Amsterdam Admirals",
+     "home": "Edinburgh Scottish Claymores"
+    }
+   ]
+  },
+  {
+   "name": "Matchweek 5",
+   "start": "2026-12-29",
+   "end": "2027-01-04",
+   "bye": false,
+   "games": [
+    {
+     "id": "mw5-1",
+     "division": "East",
+     "kickoff": "2027-01-01T19:00",
+     "away": "Hamburg Sea Devils",
+     "home": "Frankfurt Galaxy"
+    },
+    {
+     "id": "mw5-2",
+     "division": "East",
+     "kickoff": "2027-01-02T13:00",
+     "away": "Moscow Patriots",
+     "home": "Graz Giants"
+    },
+    {
+     "id": "mw5-3",
+     "division": "West",
+     "kickoff": "2027-01-03T13:00",
+     "away": "Edinburgh Scottish Claymores",
+     "home": "Amay Atomics"
+    },
+    {
+     "id": "mw5-4",
+     "division": "West",
+     "kickoff": "2027-01-03T16:05",
+     "away": "Thonon Black Panthers",
+     "home": "Barcelona Dragons"
+    }
+   ]
+  },
+  {
+   "name": "Matchweek 6",
+   "start": "2027-01-05",
+   "end": "2027-01-11",
+   "bye": false,
+   "games": [
+    {
+     "id": "mw6-1",
+     "division": "West",
+     "kickoff": "2027-01-06T20:15",
+     "away": "Edinburgh Scottish Claymores",
+     "home": "Thonon Black Panthers"
+    },
+    {
+     "id": "mw6-2",
+     "division": "East",
+     "kickoff": "2027-01-07T19:00",
+     "away": "Hamburg Sea Devils",
+     "home": "Graz Giants"
+    },
+    {
+     "id": "mw6-3",
+     "division": "West",
+     "kickoff": "2027-01-07T20:15",
+     "away": "Amsterdam Admirals",
+     "home": "London Monarchs"
+    },
+    {
+     "id": "mw6-4",
+     "division": "East",
+     "kickoff": "2027-01-09T13:00",
+     "away": "Rhein Fire",
+     "home": "Berlin Thunder"
+    },
+    {
+     "id": "mw6-5",
+     "division": "East",
+     "kickoff": "2027-01-10T13:00",
+     "away": "Frankfurt Galaxy",
+     "home": "Moscow Patriots"
+    }
+   ]
+  },
+  {
+   "name": "Matchweek 7",
+   "start": "2027-01-12",
+   "end": "2027-01-18",
+   "bye": false,
+   "games": [
+    {
+     "id": "mw7-1",
+     "division": "West",
+     "kickoff": "2027-01-13T20:15",
+     "away": "Edinburgh Scottish Claymores",
+     "home": "Amsterdam Admirals"
+    },
+    {
+     "id": "mw7-2",
+     "division": "East",
+     "kickoff": "2027-01-16T13:00",
+     "away": "Moscow Patriots",
+     "home": "Berlin Thunder"
+    },
+    {
+     "id": "mw7-3",
+     "division": "West",
+     "kickoff": "2027-01-16T20:20",
+     "away": "Amay Atomics",
+     "home": "Thonon Black Panthers"
+    },
+    {
+     "id": "mw7-4",
+     "division": "East",
+     "kickoff": "2027-01-18T19:00",
+     "away": "Graz Giants",
+     "home": "Frankfurt Galaxy"
+    },
+    {
+     "id": "mw7-5",
+     "division": "West",
+     "kickoff": "2027-01-18T19:00",
+     "away": "Barcelona Dragons",
+     "home": "London Monarchs"
+    }
+   ]
+  },
+  {
+   "name": "Matchweek 8",
+   "start": "2027-01-19",
+   "end": "2027-01-25",
+   "bye": false,
+   "games": [
+    {
+     "id": "mw8-1",
+     "division": "East",
+     "kickoff": "2027-01-23T16:05",
+     "away": "Frankfurt Galaxy",
+     "home": "Rhein Fire"
+    },
+    {
+     "id": "mw8-2",
+     "division": "East",
+     "kickoff": "2027-01-24T13:00",
+     "away": "Hamburg Sea Devils",
+     "home": "Moscow Patriots"
+    },
+    {
+     "id": "mw8-3",
+     "division": "West",
+     "kickoff": "2027-01-24T16:05",
+     "away": "Amay Atomics",
+     "home": "London Monarchs"
+    },
+    {
+     "id": "mw8-4",
+     "division": "East",
+     "kickoff": "2027-01-25T19:00",
+     "away": "Berlin Thunder",
+     "home": "Graz Giants"
+    },
+    {
+     "id": "mw8-5",
+     "division": "West",
+     "kickoff": "2027-01-25T20:15",
+     "away": "Thonon Black Panthers",
+     "home": "Amsterdam Admirals"
+    }
+   ]
+  },
+  {
+   "name": "Matchweek 9",
+   "start": "2027-01-26",
+   "end": "2027-02-01",
+   "bye": false,
+   "games": [
+    {
+     "id": "mw9-1",
+     "division": "West",
+     "kickoff": "2027-01-26T19:00",
+     "away": "Thonon Black Panthers",
+     "home": "London Monarchs"
+    },
+    {
+     "id": "mw9-2",
+     "division": "West",
+     "kickoff": "2027-01-30T13:00",
+     "away": "Barcelona Dragons",
+     "home": "Amsterdam Admirals"
+    },
+    {
+     "id": "mw9-3",
+     "division": "West",
+     "kickoff": "2027-01-30T20:20",
+     "away": "Amay Atomics",
+     "home": "Edinburgh Scottish Claymores"
+    },
+    {
+     "id": "mw9-4",
+     "division": "East",
+     "kickoff": "2027-01-31T20:20",
+     "away": "Hamburg Sea Devils",
+     "home": "Berlin Thunder"
+    },
+    {
+     "id": "mw9-5",
+     "division": "East",
+     "kickoff": "2027-02-01T20:15",
+     "away": "Rhein Fire",
+     "home": "Graz Giants"
+    }
+   ]
+  },
+  {
+   "name": "Bye week",
+   "start": "2027-02-02",
+   "end": "2027-02-08",
+   "bye": true,
+   "games": []
+  },
+  {
+   "name": "Matchweek 10",
+   "start": "2027-02-09",
+   "end": "2027-02-15",
+   "bye": false,
+   "games": [
+    {
+     "id": "mw10-1",
+     "division": "East",
+     "kickoff": "2027-02-10T20:15",
+     "away": "Moscow Patriots",
+     "home": "Frankfurt Galaxy"
+    },
+    {
+     "id": "mw10-2",
+     "division": "West",
+     "kickoff": "2027-02-13T20:20",
+     "away": "London Monarchs",
+     "home": "Amay Atomics"
+    },
+    {
+     "id": "mw10-3",
+     "division": "West",
+     "kickoff": "2027-02-14T13:00",
+     "away": "Edinburgh Scottish Claymores",
+     "home": "Barcelona Dragons"
+    },
+    {
+     "id": "mw10-4",
+     "division": "East",
+     "kickoff": "2027-02-14T20:20",
+     "away": "Hamburg Sea Devils",
+     "home": "Rhein Fire"
+    }
+   ]
+  },
+  {
+   "name": "Matchweek 11",
+   "start": "2027-02-16",
+   "end": "2027-02-22",
+   "bye": false,
+   "games": [
+    {
+     "id": "mw11-1",
+     "division": "East",
+     "kickoff": "2027-02-16T20:15",
+     "away": "Graz Giants",
+     "home": "Berlin Thunder"
+    },
+    {
+     "id": "mw11-2",
+     "division": "West",
+     "kickoff": "2027-02-16T20:15",
+     "away": "London Monarchs",
+     "home": "Barcelona Dragons"
+    },
+    {
+     "id": "mw11-3",
+     "division": "West",
+     "kickoff": "2027-02-20T16:05",
+     "away": "Amsterdam Admirals",
+     "home": "Thonon Black Panthers"
+    },
+    {
+     "id": "mw11-4",
+     "division": "East",
+     "kickoff": "2027-02-21T13:00",
+     "away": "Frankfurt Galaxy",
+     "home": "Hamburg Sea Devils"
+    },
+    {
+     "id": "mw11-5",
+     "division": "East",
+     "kickoff": "2027-02-21T20:20",
+     "away": "Rhein Fire",
+     "home": "Moscow Patriots"
+    }
+   ]
+  },
+  {
+   "name": "Matchweek 12",
+   "start": "2027-02-23",
+   "end": "2027-03-01",
+   "bye": false,
+   "games": [
+    {
+     "id": "mw12-1",
+     "division": "West",
+     "kickoff": "2027-02-23T19:00",
+     "away": "Amsterdam Admirals",
+     "home": "Barcelona Dragons"
+    },
+    {
+     "id": "mw12-2",
+     "division": "East",
+     "kickoff": "2027-02-23T20:15",
+     "away": "Graz Giants",
+     "home": "Hamburg Sea Devils"
+    },
+    {
+     "id": "mw12-3",
+     "division": "West",
+     "kickoff": "2027-02-23T20:15",
+     "away": "London Monarchs",
+     "home": "Edinburgh Scottish Claymores"
+    },
+    {
+     "id": "mw12-4",
+     "division": "West",
+     "kickoff": "2027-02-25T19:00",
+     "away": "Thonon Black Panthers",
+     "home": "Amay Atomics"
+    },
+    {
+     "id": "mw12-5",
+     "division": "East",
+     "kickoff": "2027-02-27T20:20",
+     "away": "Berlin Thunder",
+     "home": "Rhein Fire"
+    }
+   ]
+  }
+ ]
 }
