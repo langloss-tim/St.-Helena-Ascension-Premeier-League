@@ -101,6 +101,11 @@ PAGE_CSS = """
 .row.won, .row.ink{ color:var(--ink); }
 .row.won .score, .row.ink .score{ color:var(--ink); }
 .row.won .score::after{ content:"◂"; font-size:.8rem; color:var(--win); margin-left:.3rem; vertical-align:3px; }
+.sit{ margin:.1rem 1.1rem .9rem; padding:.55rem .8rem; border-radius:12px; font-size:.88rem; font-weight:800; color:var(--ink);
+      background:linear-gradient(90deg,rgba(255,90,54,.18),rgba(255,45,135,.10)); border:1px solid rgba(255,90,54,.3);
+      font-variant-numeric:tabular-nums; }
+.sit .ball{ margin-right:.45rem; }
+.poss{ color:var(--accent); font-size:.7rem; margin-left:.1rem; flex:none; }
 .plays{ border-top:1px solid var(--line); padding:.55rem 1.1rem .7rem; font-size:.8rem; color:var(--muted); }
 .plays summary{ cursor:pointer; font-weight:700; padding:.1rem 0; list-style:none; }
 .plays summary::after{ content:" ›"; }
@@ -210,10 +215,10 @@ def team_tag(name, small=False):
     return f'<span class="tm">{logo(name, small)}<span class="nm">{_e(name)}</span></span>'
 
 
-def _row(name, score, won, ink, at=False):
+def _row(name, score, won, ink, at=False, ball=False):
     cls = "won" if won else "ink" if ink else ""
     shown = "" if score is None else score
-    tag = f'<span class="tm">{logo(name)}<span class="nm">{_e(name)}</span>{"<span class=at>HOME</span>" if at else ""}</span>'
+    tag = f'<span class="tm">{logo(name)}<span class="nm">{_e(name)}</span>{"<span class=at>HOME</span>" if at else ""}{"<span class=poss>●</span>" if ball else ""}</span>'
     return f'<div class="row {cls}">{tag}<span class="score">{shown}</span></div>'
 
 
@@ -254,7 +259,11 @@ def game_card(g):
     d = g["kickoff_dt"]
     when = f"{d:%a %b} {d.day}" if st_ == "upcoming" else ko_text(g)
     head = f'<div class="card-head"><span><span class="dv">{_e(g["division"])}</span> · {_e(when)}</span>{badge}</div>'
-    body = (_row(g["away"], s["as"], a_won, ink) + _row(g["home"], s["hs"], h_won, ink, at=True)
+    ball = (s.get("sit") or {}).get("team")
+    sit = (f'<div class="sit"><span class="ball">🏈</span>{_e(s["sit"]["text"])}</div>'
+           if st_ == "live" and s.get("sit") and "Halftime" not in s["label"] else "")
+    body = (_row(g["away"], s["as"], a_won, ink, ball=ball == g["away"])
+            + _row(g["home"], s["hs"], h_won, ink, at=True, ball=ball == g["home"]) + sit
             + plays_html(g, open_=st_ == "live"))
     return f'<div class="card d-{_e(g["division"])}{" live" if st_ == "live" else ""}">{head}{body}</div>'
 

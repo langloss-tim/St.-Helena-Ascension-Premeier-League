@@ -32,7 +32,8 @@ Matchweeks 1–2 are hand-entered results (`"as"`/`"hs"` in `season.json`).
 Every other game kicks off at its time (Eastern) and is simulated by `sim.py`:
 the whole game is decided from the game's id, then revealed in real time
 (clock stops for commercial breaks after scores, mid-quarter, quarter changes and the two-minute warning; halftime 13 min; about 3 h per game;
-no overtime, ties stand). Nothing is stored, so a game always plays out the
+no overtime, ties stand). Live cards show down, distance and field position
+(e.g. "EDI · 1st & 10 at BAR 25"), built per drive to match its result. Nothing is stored, so a game always plays out the
 same way. Putting `"as"`/`"hs"` on any game overrides the simulation.
 
 ## Files

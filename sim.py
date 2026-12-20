@@ -48,21 +48,30 @@ def _probs(edge):
 
 def play(game, rate):
     """Every scoring play of the game: list of (game_second, team, points, text)."""
+    return _run(game, rate)[0]
+
+
+def _run(game, rate):
+    """(scoring events, drives). A drive is (start_sec, end_sec, team, result, fg_yards);
+    result is td / fg / safety / punt / half (clock ran out)."""
     rng = _rng(game["id"])
     home, away = game["home"], game["away"]
     edge = rate.get(home, 0) - rate.get(away, 0) + 2.5          # home field
     p = {home: _probs(edge / 2), away: _probs(-edge / 2)}
     first = rng.choice([home, away])
     other = {home: away, away: home}
-    events = []
+    events, drives = [], []
     for half in (0, 1):
         clock = half * GAME_SEC // 2
         end = clock + GAME_SEC // 2
         team = first if half == 0 else other[first]
         while clock < end:
+            start = clock
             clock += rng.randint(90, 300)
             if clock >= end:
+                drives.append((start, end, team, "half", 0))
                 break
+            n_ev = len(events)
             td, fg = p[team]
             r = rng.random()
             if r < td:
@@ -79,8 +88,103 @@ def play(game, rate):
                 events.append((clock, team, 3, f"{yards}-yard field goal"))
             elif r < td + fg + 0.012:
                 events.append((clock, other[team], 2, "Safety"))
+            if len(events) == n_ev:
+                drives.append((start, clock, team, "punt", 0))
+            else:
+                text = events[-1][3]
+                res = "td" if text.startswith("Touchdown") else "safety" if text == "Safety" else "fg"
+                drives.append((start, clock, team, res, int(text.split("-")[0]) if res == "fg" else 0))
             team = other[team]
-    return events
+    return events, drives
+
+
+# ---------------------------------------------------------------- down & distance
+# Positions are yards from the offense's own goal line (0-100).
+
+def abbr(name):
+    return name.split()[0][:3].upper()
+
+
+def _snaps(rng, result, fg_yards):
+    """Every snap of one drive as (down, to_go, pos, goal_to_go), matching the drive's result."""
+    start = 25 if rng.random() < 0.5 else rng.randint(15, 40)
+    if result == "safety":
+        start = rng.randint(2, 9)
+        out = [(1, 10, start, False)]
+        if rng.random() < 0.5:
+            loss = rng.randint(1, start - 1) if start > 1 else 0
+            out.append((2, 10 + loss, start - loss, False))
+        return out
+    if result == "td":
+        target = 100
+    elif result == "fg":
+        target = max(1, min(99, 100 - (fg_yards - 17)))
+    else:                                   # punt, or the clock ran out
+        target = rng.randint(start, min(70, start + 45))
+    target = max(target, start)
+    out, pos = [], start
+    while True:
+        goal = pos + 10 >= 100
+        togo = 100 - pos if goal else 10
+        marker = pos + togo
+        left = target - pos
+        stall = result != "td" and left < togo
+        if stall:
+            k, total = 3, left
+        elif goal:                          # goal to go on a touchdown drive: punch it in
+            k, total = rng.choice([1, 2, 2, 3]), left
+        else:
+            k = rng.choice([1, 2, 2, 3, 3])
+            total = max(togo, min(left, togo + rng.randint(0, 14)))
+        cum, gains = 0, []
+        for _ in range(k - 1):
+            g = rng.randint(-2, 6)
+            g = min(g, togo - 1 - cum, total - cum if stall else togo - 1 - cum)
+            g = max(g, 1 - (pos + cum))     # never behind our own goal line
+            gains.append(g)
+            cum += g
+        gains.append(total - cum)
+        down = 1
+        for g in gains:
+            out.append((down, marker - pos, pos, goal))
+            pos += g
+            down += 1
+        if stall:
+            out.append((4, marker - pos, pos, goal))
+            return out
+        if pos >= 100:
+            return out
+
+
+def _spot(pos, team, opp):
+    if pos == 50:
+        return "50"
+    return f"{abbr(team)} {pos}" if pos < 50 else f"{abbr(opp)} {100 - pos}"
+
+
+def _nth(n):
+    return {1: "1st", 2: "2nd", 3: "3rd", 4: "4th"}[n]
+
+
+def situation(game, rate, gsec):
+    """Who has the ball and where, at game second gsec: {"team", "text"} or None."""
+    if gsec >= GAME_SEC:
+        return None
+    other = {game["home"]: game["away"], game["away"]: game["home"]}
+    drives = _run(game, rate)[1]
+    for i, (start, end, team, result, fg_yards) in enumerate(drives):
+        if not start <= gsec < end:
+            continue
+        snaps = _snaps(random.Random(f"{game['id']}-drive{i}"), result, fg_yards)
+        span = max(1, end - start - 15)
+        shown = [sn for j, sn in enumerate(snaps) if start + 15 + j * span / len(snaps) <= gsec]
+        if not shown:
+            punt = i > 0 and drives[i - 1][3] == "punt" and drives[i - 1][1] == start
+            return {"team": team, "text": f"{abbr(team)} " + ("fielding the punt" if punt else "receiving the kickoff")}
+        down, togo, pos, goal = shown[-1]
+        dist = "Goal" if goal else str(togo)
+        return {"team": team, "text": f"{abbr(team)} · {_nth(down)} & {dist} at {_spot(pos, team, other[team])}"}
+    return None
 
 
 def breaks(events):
@@ -157,4 +261,5 @@ def state(game, rate, now):
         left = 900 * quarter_of(sec) - sec
         out.append({"q": quarter_of(sec), "clock": f"{left // 60}:{left % 60:02d}",
                     "team": t, "text": text, "as": a, "hs": h})
-    return {"status": status, "hs": hs, "as": as_, "label": label, "plays": out}
+    sit = situation(game, rate, gsec) if status == "live" else None
+    return {"status": status, "hs": hs, "as": as_, "label": label, "plays": out, "sit": sit}
