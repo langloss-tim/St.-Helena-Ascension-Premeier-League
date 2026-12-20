@@ -1,0 +1,70 @@
+{
+  "name": "NFL Europe",
+  "updated": "2026-12-20",
+  "divisions": {
+    "West": [
+      "Edinburgh Scottish Claymores",
+      "London Monarchs",
+      "Barcelona Dragons",
+      "Thonon Black Panthers",
+      "Amsterdam Admirals",
+      "Amay Atomics"
+    ],
+    "East": [
+      "Berlin Thunder",
+      "Frankfurt Galaxy",
+      "Graz Giants",
+      "Moscow Patriots",
+      "Rhein Fire",
+      "Hamburg Sea Devils"
+    ]
+  },
+  "weeks": [
+    {
+      "name": "Matchweek 1",
+      "days": [
+        {
+          "division": "West",
+          "date": "2026-11-26",
+          "games": [
+            {"away": "Edinburgh Scottish Claymores", "home": "London Monarchs", "as": 10, "hs": 31},
+            {"away": "Barcelona Dragons", "home": "Thonon Black Panthers", "as": 22, "hs": 22},
+            {"away": "Amsterdam Admirals", "home": "Amay Atomics", "as": 43, "hs": 0}
+          ]
+        },
+        {
+          "division": "East",
+          "date": "2026-11-27",
+          "games": [
+            {"away": "Berlin Thunder", "home": "Frankfurt Galaxy", "as": 21, "hs": 24},
+            {"away": "Graz Giants", "home": "Moscow Patriots", "as": 19, "hs": 27},
+            {"away": "Rhein Fire", "home": "Hamburg Sea Devils", "as": 3, "hs": 24}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Matchweek 2",
+      "days": [
+        {
+          "division": "West",
+          "date": "2026-12-06",
+          "games": [
+            {"away": "Thonon Black Panthers", "home": "Edinburgh Scottish Claymores", "as": 30, "hs": 41},
+            {"away": "London Monarchs", "home": "Amsterdam Admirals", "as": 29, "hs": 23},
+            {"away": "Amay Atomics", "home": "Barcelona Dragons", "as": 0, "hs": 37}
+          ]
+        },
+        {
+          "division": "East",
+          "date": "2026-12-07",
+          "games": [
+            {"away": "Frankfurt Galaxy", "home": "Graz Giants", "as": 21, "hs": 28},
+            {"away": "Moscow Patriots", "home": "Rhein Fire", "as": 27, "hs": 20},
+            {"away": "Berlin Thunder", "home": "Hamburg Sea Devils", "as": 20, "hs": 45}
+          ]
+        }
+      ]
+    }
+  ]
+}

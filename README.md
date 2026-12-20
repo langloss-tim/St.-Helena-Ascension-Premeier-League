@@ -1,36 +1,36 @@
-# CONCACAF Confederation Cup
+# NFL Europe
 
-The knockout bracket for the CONCACAF Confederation Cup.
+Standings and results for NFL Europe.
 
 Live at **https://sthapl.streamlit.app**, deployed on Streamlit Cloud from this repo's `main` branch.
 
-## Rounds
+## Divisions
 
-Round 1 → Round of 16 → Quarter-finals → Semi-finals → Final.
-
-Round 1 winners go through to the Round of 16. Round 1 is shown on its own
-column at the left of the bracket until the Round of 16 games are set.
+- **West:** Edinburgh Scottish Claymores, London Monarchs, Barcelona Dragons,
+  Thonon Black Panthers, Amsterdam Admirals, Amay Atomics
+- **East:** Berlin Thunder, Frankfurt Galaxy, Graz Giants, Moscow Patriots,
+  Rhein Fire, Hamburg Sea Devils
 
 ## Publishing results
 
-Everything on the site comes from `cup.json`. Each round has a `name`, a
-`size` (how many games it has, so empty slots show as TBD) and a list of
-`matches`:
+Everything on the site comes from `season.json`. Each matchweek has one game
+day per division, with a date and its games:
 
 ```json
-{"home": "SWA Sharks", "away": "Slingerz", "hs": 4, "as": 0}
+{"away": "Edinburgh Scottish Claymores", "home": "London Monarchs", "as": 10, "hs": 31}
 ```
 
-`hs`/`as` set = final; leave them `null` for a game that hasn't been played.
-A draw needs `"pens": [home, away]` or `"winner": "<club>"` so the bracket
-knows who went through. Bump `"updated"` when you change the file.
+`as`/`hs` set = final; leave them `null` for a game that hasn't been played.
+Standings (W-L-T, a tie counts as half a win in Pct, then point differential,
+then points for) are worked out from the final games. Bump `"updated"` when you
+change the file.
 
 ## Files
 
 | File | What it does |
 | --- | --- |
-| `app.py` | The Streamlit site (the bracket) |
-| `cup.json` | Every round and result |
+| `app.py` | The Streamlit site (standings + results by matchweek) |
+| `season.json` | Divisions, matchweeks and every score |
 
 Run locally: `pip install -r requirements.txt && streamlit run app.py`
 
