@@ -30,87 +30,112 @@ st.set_page_config(page_title="NFL Europe", page_icon="🏈", layout="wide")
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-:root{ --panel:#18163a; --panel2:#221f4d; --line:rgba(160,150,255,.18); --ink:#f4f3ff;
-       --muted:rgba(214,210,255,.68); --accent:#ff7a2f; --accent2:#ff2e88; --win:#2bf5a0; --live:#ff3b6b;
-       --west:#22d3ee; --east:#c26bff; --gold:#ffd23f; }
-.stApp{ background:radial-gradient(1200px 600px at 10% -10%,rgba(255,46,136,.22),transparent 60%),
-                   radial-gradient(1000px 600px at 100% 0%,rgba(34,211,238,.18),transparent 55%),
-                   linear-gradient(180deg,#0f0c29 0%,#141038 50%,#0b0a22 100%) fixed; }
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root{ --bg:#08080f; --glass:rgba(255,255,255,.045); --glass2:rgba(255,255,255,.07); --line:rgba(255,255,255,.08);
+       --ink:#f5f5fa; --muted:#8b8ba3; --accent:#ff5a36; --accent2:#ff2d87; --win:#34e89e; --loss:#ff6b81;
+       --live:#ff3b5c; --west:#38bdf8; --east:#a78bfa; --gold:#fbbf24; }
+html, body, [class*="st-"], .stMarkdown, p, span, div, button, input{ font-family:'Plus Jakarta Sans',-apple-system,"Segoe UI",Roboto,sans-serif !important; }
+.stApp{ background:
+   radial-gradient(900px 500px at 0% -5%,rgba(255,45,135,.16),transparent 60%),
+   radial-gradient(900px 500px at 100% -5%,rgba(56,189,248,.13),transparent 60%), var(--bg) fixed; }
 [data-testid="stHeader"]{ background:transparent; }
-[data-testid="stSegmentedControl"] button[aria-checked="true"], [data-testid="stSegmentedControl"] button[kind*="Active"]{
-  background:linear-gradient(135deg,var(--accent),var(--accent2)) !important; color:#fff !important; border-color:transparent !important; }
-html, body, [class*="st-"], .stMarkdown, p, span, div{ font-family:'Inter',-apple-system,"Segoe UI",Roboto,sans-serif; }
-.block-container{ padding-top:1.6rem; max-width:1180px; }
-.hero{ display:flex; align-items:center; gap:.9rem; margin-bottom:1rem; }
-.hero-mark{ width:54px; height:54px; border-radius:14px; display:flex; align-items:center; justify-content:center;
-            font-size:28px; background:linear-gradient(135deg,var(--gold),var(--accent) 45%,var(--accent2)); box-shadow:0 8px 26px rgba(255,46,136,.45); }
-.hero-title{ font-size:2.3rem; font-weight:900; letter-spacing:-1px; line-height:1.1; margin:0;
-             background:linear-gradient(90deg,var(--gold),var(--accent) 40%,var(--accent2) 75%,var(--east));
-             -webkit-background-clip:text; background-clip:text; color:transparent; }
-.hero-sub{ font-size:1rem; color:var(--muted); margin:.35rem 0 0; }
+.block-container{ padding-top:2rem; max-width:1180px; }
+/* pill navigation */
+[data-testid="stButtonGroup"] button{ border:1px solid var(--line) !important; border-radius:999px !important; background:var(--glass) !important; margin-right:6px;
+   color:var(--muted) !important; font-weight:700 !important; padding:.45rem 1.15rem !important; box-shadow:none !important; }
+[data-testid="stButtonGroup"] button:hover{ color:var(--ink) !important; }
+[data-testid="stButtonGroup"] button[data-testid$="Active"]{ background:linear-gradient(135deg,var(--accent),var(--accent2)) !important;
+   color:#fff !important; box-shadow:0 6px 20px rgba(255,45,135,.35) !important; }
+[data-testid="stButtonGroup"] button[data-testid$="Active"] *{ color:#fff !important; }
+[data-testid="stSelectbox"] > div > div{ border-radius:14px !important; background:var(--glass) !important; border:1px solid var(--line) !important; }
+/* hero */
+.hero{ position:relative; overflow:hidden; display:flex; align-items:center; gap:1.2rem; padding:1.6rem 1.8rem; margin-bottom:1.2rem;
+       border-radius:24px; border:1px solid var(--line);
+       background:linear-gradient(120deg,rgba(255,90,54,.22),rgba(255,45,135,.16) 45%,rgba(56,189,248,.14)); }
+.hero::after{ content:""; position:absolute; right:-80px; top:-80px; width:280px; height:280px; border-radius:50%;
+       background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%); }
+.hero-mark{ width:64px; height:64px; border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:32px;
+            background:linear-gradient(135deg,var(--accent),var(--accent2)); box-shadow:0 10px 30px rgba(255,45,135,.4); flex:none; }
+.hero-title{ font-size:2.6rem; font-weight:800; letter-spacing:-.04em; line-height:1.05; color:var(--ink); }
+.hero-sub{ display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.55rem; }
+.chip{ font-size:.78rem; font-weight:700; padding:.28rem .7rem; border-radius:999px; background:rgba(255,255,255,.09); color:var(--ink); }
+.chip.live{ background:var(--live); color:#fff; }
+.chip.live::before{ content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:#fff; margin-right:.4rem; vertical-align:1px;
+                    animation:blink 1.2s infinite; }
+@keyframes blink{ 50%{ opacity:.25; } }
 </style>
 """
 
 PAGE_CSS = """
 <style>
-.sec{ font-size:.8rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--accent);
-      margin:1.3rem 0 .6rem; padding-left:.6rem; border-left:4px solid var(--accent2); display:flex; gap:.6rem; align-items:baseline; flex-wrap:wrap; }
-.sec small{ color:var(--muted); font-weight:600; letter-spacing:.02em; text-transform:none; font-size:.8rem; }
+.sec{ display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; margin:1.8rem 0 .8rem;
+      font-size:1.35rem; font-weight:800; letter-spacing:-.02em; color:var(--ink); }
+.sec small{ font-size:.75rem; font-weight:700; color:var(--muted); background:var(--glass2); padding:.25rem .65rem; border-radius:999px; letter-spacing:0; }
 .grid2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(440px,1fr)); gap:18px; }
-.grid3{ display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:14px; }
-.card{ background:linear-gradient(160deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:12px; overflow:hidden;
-       border-top:3px solid var(--dc,var(--accent)); box-shadow:0 6px 20px rgba(0,0,0,.25); transition:transform .15s, box-shadow .15s; }
-.card:hover{ transform:translateY(-2px); box-shadow:0 10px 28px color-mix(in srgb,var(--dc,var(--accent)) 30%,transparent); }
+.grid3{ display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:16px; }
+.card{ background:var(--glass); border:1px solid var(--line); border-radius:20px; overflow:hidden;
+       backdrop-filter:blur(12px); transition:transform .18s ease, border-color .18s ease, background .18s ease; }
+.card:hover{ transform:translateY(-3px); border-color:rgba(255,255,255,.16); background:var(--glass2); }
 .card.d-West{ --dc:var(--west); } .card.d-East{ --dc:var(--east); }
-.card.live{ border-color:var(--live); box-shadow:0 0 0 1px var(--live),0 0 22px rgba(255,59,107,.45); }
+.card.live{ border-color:rgba(255,59,92,.6); box-shadow:0 0 0 1px rgba(255,59,92,.35),0 12px 40px rgba(255,59,92,.22); }
+.card-head{ padding:.85rem 1.1rem .35rem; font-size:.78rem; font-weight:600; color:var(--muted);
+            display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
+.card-head b{ color:var(--ink); font-size:1.05rem; font-weight:800; }
 .dv{ font-weight:800; color:var(--dc,var(--ink)); }
-.card-head{ padding:.6rem .9rem; font-weight:700; color:var(--muted); background:color-mix(in srgb,var(--dc,var(--accent)) 14%,transparent); font-size:.8rem;
-            border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
-.card-head b{ color:var(--dc,var(--ink)); font-size:.95rem; }
-.badge{ font-size:.7rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:.15rem .5rem;
-        border-radius:999px; background:color-mix(in srgb,var(--dc,var(--accent)) 22%,transparent); color:var(--ink); white-space:nowrap; }
-.badge.final{ background:rgba(255,210,63,.18); color:var(--gold); }
-.badge.live{ background:linear-gradient(90deg,var(--live),var(--accent2)); color:#fff; animation:pulse 1.6s infinite; }
-@keyframes pulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(255,59,107,.6); } 50%{ box-shadow:0 0 0 6px rgba(255,59,107,0); } }
-.badge.live::before{ content:"● "; }
-table.st{ width:100%; border-collapse:collapse; font-size:.9rem; color:var(--ink); }
-table.st th{ font-size:.72rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.05em;
-             padding:.5rem .45rem; text-align:right; border-bottom:1px solid var(--line); }
-table.st td{ padding:.5rem .45rem; text-align:right; font-variant-numeric:tabular-nums; border-bottom:1px solid var(--line); }
-table.st tr:last-child td{ border-bottom:none; }
-table.st th.team, table.st td.team{ text-align:left; }
-table.st td.pos{ color:var(--muted); width:1.6rem; text-align:center; }
-table.st th.pos{ text-align:center; }
-table.st td.pct{ font-weight:800; }
-.pos-d{ color:var(--win); } .neg-d{ color:#ff5c7a; }
-table.st tbody tr:nth-child(-n+2) td.pos{ color:var(--gold); font-weight:800; }
-table.st tbody tr:hover td{ background:color-mix(in srgb,var(--dc,var(--accent)) 10%,transparent); }
-.row{ display:flex; justify-content:space-between; align-items:center; padding:.45rem .9rem; color:var(--muted); font-size:.92rem; }
-.row .at{ font-size:.72rem; font-weight:700; margin-right:.35rem; }
-.row .score{ font-weight:800; font-variant-numeric:tabular-nums; min-width:1.8rem; text-align:right; color:var(--ink); }
-.row.won{ color:var(--ink); font-weight:700; background:linear-gradient(90deg,rgba(43,245,160,.18),transparent 75%); }
-.row.won .score{ color:var(--win); }
-.row.ink{ color:var(--ink); }
-.plays{ border-top:1px solid var(--line); padding:.4rem .9rem .6rem; font-size:.8rem; color:var(--muted); }
-.plays summary{ cursor:pointer; font-weight:700; padding:.15rem 0; }
-.play{ display:flex; gap:.6rem; padding:.18rem 0; }
+.dv::before{ content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--dc,var(--accent)); margin-right:.4rem; vertical-align:1px; }
+.badge{ font-size:.72rem; font-weight:700; padding:.25rem .65rem; border-radius:999px; background:var(--glass2); color:var(--ink); white-space:nowrap; }
+.badge.final{ color:var(--muted); }
+.badge.live{ background:var(--live); color:#fff; }
+.badge.live::before{ content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:#fff; margin-right:.35rem; vertical-align:1px; animation:blink 1.2s infinite; }
+@keyframes blink{ 50%{ opacity:.25; } }
+.logo{ width:34px; height:34px; border-radius:11px; flex:none; display:inline-flex; align-items:center; justify-content:center;
+       font-size:.64rem; font-weight:800; letter-spacing:.02em; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.35);
+       background:linear-gradient(135deg,var(--c1) 45%,var(--c2)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.15); }
+.logo.sm{ width:26px; height:26px; border-radius:8px; font-size:.55rem; }
+.tm{ display:inline-flex; align-items:center; gap:.7rem; min-width:0; }
+.tm .nm{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.row{ display:flex; justify-content:space-between; align-items:center; padding:.5rem 1.1rem; color:var(--muted); font-size:.98rem; font-weight:600; }
+.row:last-of-type{ padding-bottom:.9rem; }
+.row .at{ font-size:.62rem; font-weight:800; color:var(--muted); margin-left:-.35rem; flex:none; letter-spacing:.04em; }
+.row .score{ font-size:1.45rem; font-weight:800; font-variant-numeric:tabular-nums; min-width:2.2rem; text-align:right; color:var(--muted); letter-spacing:-.02em; }
+.row.won, .row.ink{ color:var(--ink); }
+.row.won .score, .row.ink .score{ color:var(--ink); }
+.row.won .score::after{ content:"◂"; font-size:.8rem; color:var(--win); margin-left:.3rem; vertical-align:3px; }
+.plays{ border-top:1px solid var(--line); padding:.55rem 1.1rem .7rem; font-size:.8rem; color:var(--muted); }
+.plays summary{ cursor:pointer; font-weight:700; padding:.1rem 0; list-style:none; }
+.plays summary::after{ content:" ›"; }
+.play{ display:flex; gap:.6rem; padding:.22rem 0; }
 .play .when{ min-width:4.6rem; font-variant-numeric:tabular-nums; }
 .play .what{ flex:1; color:var(--ink); }
 .play .sc{ font-variant-numeric:tabular-nums; font-weight:700; }
-.empty{ color:var(--muted); padding:1.2rem 0; }
-.byes{ font-size:.82rem; color:var(--muted); margin:.5rem 0 0; }
-.byebox{ background:linear-gradient(90deg,rgba(255,46,136,.12),rgba(34,211,238,.10)); border:1px dashed var(--accent2); border-radius:12px; padding:.9rem; color:var(--muted); }
-.record{ font-size:1.05rem; color:var(--muted); margin:.2rem 0 .4rem; }
-.record b{ color:var(--ink); }
-.trow{ display:grid; grid-template-columns:7.5rem 6.5rem 1fr 7rem; gap:.6rem; align-items:center;
-       padding:.55rem .9rem; border-bottom:1px solid var(--line); font-size:.9rem; color:var(--ink); }
-.trow:last-child{ border-bottom:none; }
-.trow .mw{ color:var(--accent); font-size:.8rem; font-weight:700; }
-.trow .res{ text-align:right; font-weight:800; font-variant-numeric:tabular-nums; }
-.res.W{ color:var(--win); } .res.L{ color:#ff5c7a; } .res.T{ color:var(--ink); } .res.live{ color:var(--live); }
-.trow.bye{ color:var(--muted); font-style:italic; }
-.updated{ margin-top:1.4rem; font-size:.8rem; color:var(--muted); }
+.empty{ color:var(--muted); padding:1.4rem; text-align:center; background:var(--glass); border-radius:20px; border:1px solid var(--line); }
+.byes{ font-size:.82rem; color:var(--muted); margin:.7rem 0 0; }
+.byebox{ background:var(--glass); border:1px dashed rgba(255,255,255,.15); border-radius:20px; padding:1.1rem; color:var(--muted); text-align:center; }
+table.st{ width:100%; border-collapse:collapse; font-size:.92rem; color:var(--ink); }
+table.st th{ font-size:.72rem; font-weight:700; color:var(--muted); padding:.55rem .5rem; text-align:right; }
+table.st td{ padding:.55rem .5rem; text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+table.st tbody tr{ border-top:1px solid var(--line); transition:background .15s; }
+table.st tbody tr:hover{ background:rgba(255,255,255,.04); }
+table.st th.team, table.st td.team{ text-align:left; }
+table.st td.pos{ color:var(--muted); width:2rem; text-align:center; font-weight:800; }
+table.st th.pos{ text-align:center; }
+table.st td.pct{ font-weight:800; }
+table.st tbody tr:nth-child(-n+2) td.pos{ color:var(--dc,var(--accent)); }
+table.st th:first-child, table.st td:first-child{ padding-left:1rem; } table.st th:last-child, table.st td:last-child{ padding-right:1.1rem; }
+.pos-d{ color:var(--win); } .neg-d{ color:var(--loss); }
+.record{ display:flex; gap:.5rem; flex-wrap:wrap; margin:.2rem 0 1rem; }
+.stat{ background:var(--glass); border:1px solid var(--line); border-radius:16px; padding:.7rem 1rem; min-width:7.5rem; }
+.stat b{ display:block; font-size:1.5rem; font-weight:800; color:var(--ink); letter-spacing:-.02em; }
+.stat span{ font-size:.75rem; color:var(--muted); font-weight:600; }
+.trow{ display:grid; grid-template-columns:6.8rem 7.6rem 1fr 7.5rem; white-space:nowrap; gap:.7rem; align-items:center;
+       padding:.7rem 1.1rem; border-top:1px solid var(--line); font-size:.92rem; color:var(--ink); font-weight:600; }
+.card > .trow:first-child, .card-head + .trow{ border-top:none; }
+.trow .mw{ color:var(--muted); font-size:.8rem; font-weight:700; }
+.trow .res{ justify-self:end; font-weight:800; font-variant-numeric:tabular-nums; font-size:.85rem; padding:.22rem .6rem; border-radius:999px; background:var(--glass2); }
+.res.W{ color:#06281a; background:var(--win) !important; } .res.L{ color:#2b0710; background:var(--loss) !important; }
+.res.T{ color:var(--ink); } .res.live{ color:#fff; background:var(--live) !important; }
+.trow.bye{ color:var(--muted); font-style:normal; }
+.updated{ margin-top:1.8rem; font-size:.78rem; color:var(--muted); }
 </style>
 """
 
@@ -159,11 +184,37 @@ def week_range(wk):
 
 # ---------------------------------------------------------------- game cards
 
+TEAM_COLORS = {
+    "Edinburgh Scottish Claymores": ("#1d4ed8", "#60a5fa"),
+    "London Monarchs": ("#dc2626", "#1e3a8a"),
+    "Barcelona Dragons": ("#0284c7", "#facc15"),
+    "Thonon Black Panthers": ("#18181b", "#71717a"),
+    "Amsterdam Admirals": ("#f97316", "#1e40af"),
+    "Amay Atomics": ("#16a34a", "#a3e635"),
+    "Berlin Thunder": ("#7c3aed", "#f59e0b"),
+    "Frankfurt Galaxy": ("#6d28d9", "#06b6d4"),
+    "Graz Giants": ("#047857", "#eab308"),
+    "Moscow Patriots": ("#be123c", "#f59e0b"),
+    "Rhein Fire": ("#ea580c", "#dc2626"),
+    "Hamburg Sea Devils": ("#0f766e", "#e11d48"),
+}
+
+
+def logo(name, small=False):
+    c1, c2 = TEAM_COLORS.get(name, ("#475569", "#94a3b8"))
+    ab = name.split()[0][:3].upper()
+    return f'<span class="logo{" sm" if small else ""}" style="--c1:{c1};--c2:{c2}">{_e(ab)}</span>'
+
+
+def team_tag(name, small=False):
+    return f'<span class="tm">{logo(name, small)}<span class="nm">{_e(name)}</span></span>'
+
+
 def _row(name, score, won, ink, at=False):
     cls = "won" if won else "ink" if ink else ""
-    lead = '<span class="at">@</span>' if at else ""
     shown = "" if score is None else score
-    return f'<div class="row {cls}"><span>{lead}{_e(name)}</span><span class="score">{shown}</span></div>'
+    tag = f'<span class="tm">{logo(name)}<span class="nm">{_e(name)}</span>{"<span class=at>HOME</span>" if at else ""}</span>'
+    return f'<div class="row {cls}">{tag}<span class="score">{shown}</span></div>'
 
 
 def plays_html(g, open_=False):
@@ -288,7 +339,7 @@ def page_standings(season, games):
         for i, r in enumerate(standings(season, games, division), 1):
             d = r["diff"]
             dcls = "pos-d" if d > 0 else "neg-d" if d < 0 else ""
-            body += (f'<tr><td class="pos">{i}</td><td class="team">{_e(r["team"])}</td>'
+            body += (f'<tr><td class="pos">{i}</td><td class="team">{team_tag(r["team"], True)}</td>'
                      f'<td>{r["w"]}</td><td>{r["l"]}</td><td>{r["t"]}</td><td class="pct">{pct_str(r["pct"])}</td>'
                      f'<td>{r["pf"]}</td><td>{r["pa"]}</td><td class="{dcls}">{f"+{d}" if d > 0 else d}</td></tr>')
         cards += (f'<div class="card d-{_e(division)}"><div class="card-head"><b>{_e(division)} Division</b></div>'
@@ -304,9 +355,13 @@ def page_team(season, games, team):
     row = next(r for r in standings(season, games, division) if r["team"] == team)
     place = [r["team"] for r in standings(season, games, division)].index(team) + 1
     rec = f'{row["w"]}-{row["l"]}' + (f'-{row["t"]}' if row["t"] else "")
-    out = (f'<div class="sec">{_e(team)}<small>{_e(division)} Division</small></div>'
-           f'<div class="record"><b>{rec}</b> · {place}{"st" if place == 1 else "nd" if place == 2 else "rd" if place == 3 else "th"} '
-           f'in the {_e(division)} · {row["pf"]} scored, {row["pa"]} allowed</div><div class="card d-{_e(division)}">')
+    nth = f'{place}{"st" if place == 1 else "nd" if place == 2 else "rd" if place == 3 else "th"}'
+    out = (f'<div class="sec">{logo(team)}{_e(team)}<small>{_e(division)} Division</small></div>'
+           f'<div class="record"><div class="stat"><b>{rec}</b><span>Record</span></div>'
+           f'<div class="stat"><b>{nth}</b><span>in the {_e(division)}</span></div>'
+           f'<div class="stat"><b>{row["pf"]}</b><span>Points scored</span></div>'
+           f'<div class="stat"><b>{row["pa"]}</b><span>Points allowed</span></div></div>'
+           f'<div class="card d-{_e(division)}">')
     for wk in season["weeks"]:
         g = next((g for g in wk["games"] if team in (g["home"], g["away"])), None)
         if g is None:
@@ -326,7 +381,7 @@ def page_team(season, games, team):
             res = f'<span class="res" style="color:var(--muted);font-weight:600">{_e(ko_text(g, with_day=False))}</span>'
         d = g["kickoff_dt"]
         out += (f'<div class="trow"><span class="mw">{_e(wk["name"])}</span><span>{d:%a %b} {d.day}</span>'
-                f'<span>{"vs" if home else "at"} {_e(opp)}</span>{res}</div>')
+                f'<span class="tm"><span class="mw" style="min-width:1.3rem">{"vs" if home else "at"}</span>{logo(opp, True)}<span class="nm">{_e(opp)}</span></span>{res}</div>')
     return out + "</div>"
 
 
@@ -335,7 +390,7 @@ def page_teams(season, games):
     for division, teams in season["divisions"].items():
         rows = {r["team"]: r for r in standings(season, games, division)}
         body = "".join(
-            f'<div class="trow" style="grid-template-columns:1fr auto"><span>{_e(t)}</span>'
+            f'<div class="trow" style="grid-template-columns:1fr auto">{team_tag(t)}'
             f'<span class="mw">{rows[t]["w"]}-{rows[t]["l"]}-{rows[t]["t"]}</span></div>' for t in teams)
         cards += f'<div class="card d-{_e(division)}"><div class="card-head"><b>{_e(division)} Division</b></div>{body}</div>'
     return f'<div class="grid2">{cards}</div>'
@@ -362,8 +417,9 @@ def main():
     n_live = sum(g["state"]["status"] == "live" for g in games)
     st.markdown(
         '<div class="hero"><div class="hero-mark">🏈</div><div>'
-        f'<p class="hero-title">{_e(season["name"])}</p>'
-        f'<p class="hero-sub">2026–27 regular season{" · " + str(n_live) + " live now" if n_live else ""}</p></div></div>',
+        f'<div class="hero-title">{_e(season["name"])}</div>'
+        '<div class="hero-sub"><span class="chip">2026–27 Regular Season</span><span class="chip">12 Teams · 2 Divisions</span>'
+        + (f'<span class="chip live">{n_live} Live now</span>' if n_live else "") + '</div></div></div>',
         unsafe_allow_html=True,
     )
     page = st.segmented_control("Page", ["Matches", "Standings", "Teams"], default="Matches",
@@ -389,7 +445,7 @@ def main():
                             label_visibility="collapsed", key="team")
         st.html(PAGE_CSS + (page_team(season, games, team) if team else page_teams(season, games)))
 
-    st.html(f'<div class="updated" style="color:rgba(214,210,255,.68);font-size:.8rem">'
+    st.html(f'<div class="updated" style="color:#8b8ba3;font-size:.78rem">'
             f'All times Eastern · {season["now"]:%b} {season["now"].day}, ' + f'{season["now"]:%I:%M %p}'.lstrip("0") + '</div>')
 
 
